@@ -37,6 +37,7 @@ public class Dashboard extends JFrame {
     private NavItem    itemActivo;
 
     public Dashboard() {
+        ApiClient.init("admin", "admin123");
         setTitle("Dolusa — Panel de administración");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setSize(1120, 700);

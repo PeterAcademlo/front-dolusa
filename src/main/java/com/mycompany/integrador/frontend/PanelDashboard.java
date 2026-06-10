@@ -6,23 +6,24 @@ import javax.swing.table.*;
 import java.awt.*;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 
 public class PanelDashboard extends JPanel {
 
-    private final JFrame frame;  // cualquier JFrame (p.ej. Dashboard)
+    private final JFrame frame;
 
-    // Colores y fuentes propios (no dependen de Dashboard)
+    // Colores y fuentes propios
     private static final Color C_BG        = new Color(0xF5, 0xF7, 0xFA);
     private static final Color C_TEXT      = new Color(0x1E, 0x29, 0x3B);
     private static final Color C_MUTED     = new Color(0x65, 0x73, 0x88);
     private static final Color C_BORDER    = new Color(0xE2, 0xE8, 0xF0);
-    private static final Color C_PRIMARY   = new Color(0x4F, 0x46, 0xE5);
     private static final Font   F_SMALL    = new Font("Segoe UI", Font.PLAIN, 12);
     private static final Font   F_BIG      = new Font("Segoe UI", Font.BOLD, 24);
     private static final Font   F_MAIN     = new Font("Segoe UI", Font.PLAIN, 13);
     private static final Font   F_BOLD     = new Font("Segoe UI", Font.BOLD, 13);
 
-    // Componentes que se actualizan con datos reales
+    // Componentes
     private JLabel lblReservas, lblReservasSub;
     private JLabel lblRecaudado, lblRecaudadoSub;
     private JLabel lblEventoActivo, lblEventoActivoSub;
@@ -40,7 +41,7 @@ public class PanelDashboard extends JPanel {
     }
 
     private void initUI() {
-        // ── Encabezado ─────────────────────────────────────────────────────
+        // Encabezado
         JPanel header = new JPanel(new BorderLayout());
         header.setOpaque(false);
         header.setBorder(new EmptyBorder(0, 0, 16, 0));
@@ -57,38 +58,106 @@ public class PanelDashboard extends JPanel {
         header.add(fecha, BorderLayout.EAST);
         add(header, BorderLayout.NORTH);
 
-        // ── Cuerpo ────────────────────────────────────────────────────────
+        // Cuerpo
         JPanel body = new JPanel();
         body.setLayout(new BoxLayout(body, BoxLayout.Y_AXIS));
         body.setOpaque(false);
 
-        // Stats grid
+        // Stats grid (construcción manual de tarjetas)
         JPanel stats = new JPanel(new GridLayout(1, 4, 12, 0));
         stats.setOpaque(false);
         stats.setMaximumSize(new Dimension(Integer.MAX_VALUE, 90));
 
         // Tarjeta: Reservas hoy
-        JPanel cardReservas = crearTarjeta("Reservas hoy", "—", "cargando...");
-        lblReservas = (JLabel) ((JPanel) cardReservas.getComponent(1)).getComponent(0);
-        lblReservasSub = (JLabel) ((JPanel) cardReservas.getComponent(1)).getComponent(1);
+        JPanel cardReservas = new JPanel(new BorderLayout());
+        cardReservas.setBackground(Color.WHITE);
+        cardReservas.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(C_BORDER),
+                BorderFactory.createEmptyBorder(12, 16, 12, 16)));
+        JLabel titReservas = new JLabel("Reservas hoy");
+        titReservas.setFont(F_SMALL);
+        titReservas.setForeground(C_MUTED);
+        lblReservas = new JLabel("—");
+        lblReservas.setFont(F_BIG);
+        lblReservas.setForeground(C_TEXT);
+        lblReservasSub = new JLabel("cargando...");
+        lblReservasSub.setFont(F_SMALL);
+        lblReservasSub.setForeground(C_MUTED);
+        JPanel textReservas = new JPanel(new GridLayout(0, 1));
+        textReservas.setOpaque(false);
+        textReservas.add(lblReservas);
+        textReservas.add(lblReservasSub);
+        cardReservas.add(titReservas, BorderLayout.NORTH);
+        cardReservas.add(textReservas, BorderLayout.CENTER);
         stats.add(cardReservas);
 
         // Tarjeta: Recaudado
-        JPanel cardRecaudado = crearTarjeta("Recaudado", "—", "cargando...");
-        lblRecaudado = (JLabel) ((JPanel) cardRecaudado.getComponent(1)).getComponent(0);
-        lblRecaudadoSub = (JLabel) ((JPanel) cardRecaudado.getComponent(1)).getComponent(1);
+        JPanel cardRecaudado = new JPanel(new BorderLayout());
+        cardRecaudado.setBackground(Color.WHITE);
+        cardRecaudado.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(C_BORDER),
+                BorderFactory.createEmptyBorder(12, 16, 12, 16)));
+        JLabel titRecaudado = new JLabel("Recaudado");
+        titRecaudado.setFont(F_SMALL);
+        titRecaudado.setForeground(C_MUTED);
+        lblRecaudado = new JLabel("—");
+        lblRecaudado.setFont(F_BIG);
+        lblRecaudado.setForeground(C_TEXT);
+        lblRecaudadoSub = new JLabel("cargando...");
+        lblRecaudadoSub.setFont(F_SMALL);
+        lblRecaudadoSub.setForeground(C_MUTED);
+        JPanel textRecaudado = new JPanel(new GridLayout(0, 1));
+        textRecaudado.setOpaque(false);
+        textRecaudado.add(lblRecaudado);
+        textRecaudado.add(lblRecaudadoSub);
+        cardRecaudado.add(titRecaudado, BorderLayout.NORTH);
+        cardRecaudado.add(textRecaudado, BorderLayout.CENTER);
         stats.add(cardRecaudado);
 
         // Tarjeta: Evento activo
-        JPanel cardEvento = crearTarjeta("Evento activo", "—", "cargando...");
-        lblEventoActivo = (JLabel) ((JPanel) cardEvento.getComponent(1)).getComponent(0);
-        lblEventoActivoSub = (JLabel) ((JPanel) cardEvento.getComponent(1)).getComponent(1);
+        JPanel cardEvento = new JPanel(new BorderLayout());
+        cardEvento.setBackground(Color.WHITE);
+        cardEvento.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(C_BORDER),
+                BorderFactory.createEmptyBorder(12, 16, 12, 16)));
+        JLabel titEvento = new JLabel("Evento activo");
+        titEvento.setFont(F_SMALL);
+        titEvento.setForeground(C_MUTED);
+        lblEventoActivo = new JLabel("—");
+        lblEventoActivo.setFont(F_BIG);
+        lblEventoActivo.setForeground(C_TEXT);
+        lblEventoActivoSub = new JLabel("cargando...");
+        lblEventoActivoSub.setFont(F_SMALL);
+        lblEventoActivoSub.setForeground(C_MUTED);
+        JPanel textEvento = new JPanel(new GridLayout(0, 1));
+        textEvento.setOpaque(false);
+        textEvento.add(lblEventoActivo);
+        textEvento.add(lblEventoActivoSub);
+        cardEvento.add(titEvento, BorderLayout.NORTH);
+        cardEvento.add(textEvento, BorderLayout.CENTER);
         stats.add(cardEvento);
 
         // Tarjeta: Ocupación total
-        JPanel cardOcupacion = crearTarjeta("Ocupación total", "—", "cargando...");
-        lblOcupacionValor = (JLabel) ((JPanel) cardOcupacion.getComponent(1)).getComponent(0);
-        lblOcupacionSub = (JLabel) ((JPanel) cardOcupacion.getComponent(1)).getComponent(1);
+        JPanel cardOcupacion = new JPanel(new BorderLayout());
+        cardOcupacion.setBackground(Color.WHITE);
+        cardOcupacion.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(C_BORDER),
+                BorderFactory.createEmptyBorder(12, 16, 12, 16)));
+        JLabel titOcupacion = new JLabel("Ocupación total");
+        titOcupacion.setFont(F_SMALL);
+        titOcupacion.setForeground(C_MUTED);
+        lblOcupacionValor = new JLabel("—");
+        lblOcupacionValor.setFont(F_BIG);
+        lblOcupacionValor.setForeground(C_TEXT);
+        lblOcupacionSub = new JLabel("cargando...");
+        lblOcupacionSub.setFont(F_SMALL);
+        lblOcupacionSub.setForeground(C_MUTED);
+        JPanel textOcupacion = new JPanel(new GridLayout(0, 1));
+        textOcupacion.setOpaque(false);
+        textOcupacion.add(lblOcupacionValor);
+        textOcupacion.add(lblOcupacionSub);
+        cardOcupacion.add(titOcupacion, BorderLayout.NORTH);
+        cardOcupacion.add(textOcupacion, BorderLayout.CENTER);
         stats.add(cardOcupacion);
 
         body.add(stats);
@@ -99,8 +168,11 @@ public class PanelDashboard extends JPanel {
         inferior.setOpaque(false);
 
         // Tabla últimas reservas
-        JPanel cardTabla = crearTarjetaSinTitulo();
-        cardTabla.setLayout(new BorderLayout());
+        JPanel cardTabla = new JPanel(new BorderLayout());
+        cardTabla.setBackground(Color.WHITE);
+        cardTabla.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(C_BORDER),
+                BorderFactory.createEmptyBorder(16, 16, 16, 16)));
 
         JLabel tituloTabla = new JLabel("Últimas reservas");
         tituloTabla.setFont(F_BOLD);
@@ -110,227 +182,32 @@ public class PanelDashboard extends JPanel {
 
         String[] cols = {"Cliente", "Área", "Personas", "Estado"};
         modelTabla = new DefaultTableModel(new Object[][]{}, cols) {
-            @Override
-            public boolean isCellEditable(int r, int c) { return false; }
+            @Override public boolean isCellEditable(int r, int c) { return false; }
         };
         tablaReservas = buildTable(modelTabla);
         JScrollPane scroll = new JScrollPane(tablaReservas);
         scroll.setBorder(BorderFactory.createEmptyBorder());
         scroll.getViewport().setBackground(Color.WHITE);
         cardTabla.add(scroll, BorderLayout.CENTER);
-
         inferior.add(cardTabla);
 
-        // Barras de ocupación
-        JPanel cardBarras = crearTarjetaSinTitulo();
+        // Barras de ocupación (placeholder)
+        JPanel cardBarras = new JPanel();
+        cardBarras.setBackground(Color.WHITE);
+        cardBarras.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(C_BORDER),
+                BorderFactory.createEmptyBorder(16, 16, 16, 16)));
         cardBarras.setLayout(new BoxLayout(cardBarras, BoxLayout.Y_AXIS));
         JLabel tituloBarras = new JLabel("Ocupación por área");
         tituloBarras.setFont(F_BOLD);
         tituloBarras.setForeground(C_TEXT);
         tituloBarras.setBorder(new EmptyBorder(0, 0, 12, 0));
         cardBarras.add(tituloBarras);
-
-        // Barras placeholder
         cardBarras.add(Box.createVerticalStrut(200));
-
         inferior.add(cardBarras);
 
         body.add(inferior);
         add(body, BorderLayout.CENTER);
-    }
-
-    // Crea una tarjeta con título, valor y subtítulo
-    private JPanel crearTarjeta(String titulo, String valorInicial, String subInicial) {
-        JPanel card = new JPanel(new BorderLayout());
-        card.setBackground(Color.WHITE);
-        card.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(C_BORDER),
-                BorderFactory.createEmptyBorder(12, 16, 12, 16)
-        ));
-
-        JLabel titleLabel = new JLabel(titulo);
-        titleLabel.setFont(F_SMALL);
-        titleLabel.setForeground(C_MUTED);
-
-        JLabel valueLabel = new JLabel(valorInicial);
-        valueLabel.setFont(F_BIG);
-        valueLabel.setForeground(C_TEXT);
-
-        JLabel subLabel = new JLabel(subInicial);
-        subLabel.setFont(F_SMALL);
-        subLabel.setForeground(C_MUTED);
-
-        JPanel textPanel = new JPanel(new GridLayout(0, 1));
-        textPanel.setOpaque(false);
-        textPanel.add(valueLabel);
-        textPanel.add(subLabel);
-
-        card.add(titleLabel, BorderLayout.NORTH);
-        card.add(textPanel, BorderLayout.CENTER);
-
-        return card;
-    }
-
-    // Crea una tarjeta sin título (solo fondo y bordes)
-    private JPanel crearTarjetaSinTitulo() {
-        JPanel card = new JPanel();
-        card.setBackground(Color.WHITE);
-        card.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(C_BORDER),
-                BorderFactory.createEmptyBorder(16, 16, 16, 16)
-        ));
-        return card;
-    }
-
-    // ── Carga de datos (igual que antes) ─────────────────────────────────
-    private void cargarDatos() {
-        new Thread(() -> {
-            try {
-                // 1) Traer eventos y encontrar el activo
-                String jsonEventos = ApiClient.get().getEventos();
-                String eventoActivoNombre = "Sin evento activo";
-                String horasEvento = "";
-                Integer idEventoActivo = null;
-
-                for (String ev : splitJsonArray(jsonEventos)) {
-                    if (ev.contains("\"activo\"")) {
-                        idEventoActivo = extraerInt(ev, "idEvento");
-                        eventoActivoNombre = extraerString(ev, "nombre");
-                        String ini = extraerString(ev, "horaInicio");
-                        String fin = extraerString(ev, "horaFin");
-                        horasEvento = (ini != null ? ini.substring(0, 5) : "?") + " — " + (fin != null ? fin.substring(0, 5) : "?");
-                        break;
-                    }
-                }
-
-                // 2) Traer reservas
-                String jsonReservas = ApiClient.get().getReservas();
-
-                // 3) Si hay evento activo, traer recaudación
-                String totalRecaudado = "S/ 0";
-                String subRecaudado = "sin datos";
-                if (idEventoActivo != null) {
-                    try {
-                        String jsonReporte = ApiClient.get().getRecaudacion(idEventoActivo);
-                        String total = extraerString(jsonReporte, "totalRecaudado");
-                        String cantidad = extraerString(jsonReporte, "totalReservas");
-                        if (total != null) totalRecaudado = "S/ " + total;
-                        if (cantidad != null) subRecaudado = cantidad + " reservas confirmadas";
-                    } catch (Exception e) {
-                        subRecaudado = "error al cargar";
-                    }
-                }
-
-                final int reservasHoy = contarReservas(jsonReservas);
-                final String recaudadoTexto = totalRecaudado;
-                final String recaudadoSubTexto = subRecaudado;
-                final String eventoNombreFinal = eventoActivoNombre;
-                final String eventoHorasFinal = horasEvento.isEmpty() ? "—" : horasEvento;
-
-                // Construir filas de la tabla
-                final java.util.List<Object[]> filasTabla = new java.util.ArrayList<>();
-                int count = 0;
-                for (String r : splitJsonArray(jsonReservas)) {
-                    if (count++ >= 10) break;
-                    String cliente = extraerString(r, "nombre") + " " + extraerString(r, "apellido");
-                    String area = extraerString(r, "area") != null ? extraerNested(r, "area", "nombre") : "—";
-                    String personas = String.valueOf(extraerInt(r, "cantidadPersonas"));
-                    String estado = extraerNested(r, "estado", "nombre");
-                    filasTabla.add(new Object[]{cliente, area, personas, estado});
-                }
-
-                SwingUtilities.invokeLater(() -> {
-                    lblReservas.setText(String.valueOf(reservasHoy));
-                    lblReservasSub.setText("reservas registradas");
-
-                    lblRecaudado.setText(recaudadoTexto);
-                    lblRecaudadoSub.setText(recaudadoSubTexto);
-
-                    lblEventoActivo.setText(eventoNombreFinal);
-                    lblEventoActivoSub.setText(eventoHorasFinal);
-
-                    lblOcupacionValor.setText("0%");
-                    lblOcupacionSub.setText("capacidad total");
-
-                    modelTabla.setRowCount(0);
-                    for (Object[] fila : filasTabla) {
-                        modelTabla.addRow(fila);
-                    }
-                });
-
-            } catch (ApiClient.HttpException e) {
-                SwingUtilities.invokeLater(() ->
-                    JOptionPane.showMessageDialog(frame,
-                        "Error del servidor: " + e.statusCode, "Error",
-                        JOptionPane.ERROR_MESSAGE));
-            } catch (Exception e) {
-                SwingUtilities.invokeLater(() ->
-                    JOptionPane.showMessageDialog(frame,
-                        "No se pudo cargar los datos.\n¿Está corriendo el backend?",
-                        "Error de conexión", JOptionPane.WARNING_MESSAGE));
-            }
-        }).start();
-    }
-
-    // ── Helpers de parsing (igual que antes) ────────────────────────────
-    private java.util.List<String> splitJsonArray(String json) {
-        java.util.List<String> lista = new java.util.ArrayList<>();
-        if (json == null || json.isEmpty() || json.equals("[]")) return lista;
-        json = json.trim();
-        if (!json.startsWith("[")) return lista;
-        json = json.substring(1);
-        int depth = 0, start = -1;
-        for (int i = 0; i < json.length(); i++) {
-            char c = json.charAt(i);
-            if (c == '{' && depth == 0) { start = i; depth = 1; }
-            else if (c == '{') depth++;
-            else if (c == '}') {
-                depth--;
-                if (depth == 0 && start != -1) {
-                    lista.add(json.substring(start, i + 1));
-                    start = -1;
-                }
-            }
-        }
-        return lista;
-    }
-
-    private String extraerString(String json, String campo) {
-        String buscar = "\"" + campo + "\":";
-        int idx = json.indexOf(buscar);
-        if (idx == -1) return null;
-        idx += buscar.length();
-        while (idx < json.length() && json.charAt(idx) == ' ') idx++;
-        if (idx >= json.length()) return null;
-        char c = json.charAt(idx);
-        if (c == '"') {
-            int fin = json.indexOf('"', idx + 1);
-            return fin > idx ? json.substring(idx + 1, fin) : null;
-        } else {
-            int fin = idx;
-            while (fin < json.length() && json.charAt(fin) != ',' && json.charAt(fin) != '}') fin++;
-            return json.substring(idx, fin).trim();
-        }
-    }
-
-    private String extraerNested(String json, String padre, String hijo) {
-        String buscar = "\"" + padre + "\":";
-        int idx = json.indexOf(buscar);
-        if (idx == -1) return null;
-        int start = json.indexOf('{', idx);
-        int end = json.indexOf('}', idx);
-        if (start == -1 || end == -1) return null;
-        return extraerString(json.substring(start, end + 1), hijo);
-    }
-
-    private int extraerInt(String json, String campo) {
-        String v = extraerString(json, campo);
-        try { return v == null ? 0 : Integer.parseInt(v); }
-        catch (NumberFormatException e) { return 0; }
-    }
-
-    private int contarReservas(String json) {
-        return splitJsonArray(json).size();
     }
 
     private JTable buildTable(DefaultTableModel model) {
@@ -368,5 +245,171 @@ public class PanelDashboard extends JPanel {
             }
         });
         return t;
+    }
+
+    // ── Carga de datos (con parseo corregido) ───────────────────────────
+    private void cargarDatos() {
+        new Thread(() -> {
+            try {
+                String jsonEventos = ApiClient.get().getEventos();
+                String eventoActivoNombre = "Sin evento activo";
+                String horasEvento = "";
+                Integer idEventoActivo = null;
+
+                for (String ev : splitJsonArray(jsonEventos)) {
+                    if (ev.contains("\"activo\"")) {
+                        idEventoActivo = extraerInt(ev, "idEvento");
+                        eventoActivoNombre = extraerString(ev, "nombre");
+                        String ini = extraerString(ev, "horaInicio");
+                        String fin = extraerString(ev, "horaFin");
+                        horasEvento = (ini != null && ini.length()>=5 ? ini.substring(0,5) : "?") 
+                                    + " — " + (fin != null && fin.length()>=5 ? fin.substring(0,5) : "?");
+                        break;
+                    }
+                }
+
+                String jsonReservas = ApiClient.get().getReservas();
+                String totalRecaudado = "S/ 0";
+                String subRecaudado = "sin datos";
+                if (idEventoActivo != null) {
+                    try {
+                        String jsonReporte = ApiClient.get().getRecaudacion(idEventoActivo);
+                        String total = extraerString(jsonReporte, "totalRecaudado");
+                        String cantidad = extraerString(jsonReporte, "totalReservas");
+                        if (total != null) totalRecaudado = "S/ " + total;
+                        if (cantidad != null) subRecaudado = cantidad + " reservas confirmadas";
+                    } catch (Exception e) {
+                        subRecaudado = "error al cargar";
+                    }
+                }
+
+                final int reservasHoy = contarReservas(jsonReservas);
+                final String recaudadoTexto = totalRecaudado;
+                final String recaudadoSubTexto = subRecaudado;
+                final String eventoNombreFinal = eventoActivoNombre;
+                final String eventoHorasFinal = horasEvento.isEmpty() ? "—" : horasEvento;
+
+                final List<Object[]> filasTabla = new ArrayList<>();
+                int count = 0;
+                for (String r : splitJsonArray(jsonReservas)) {
+                    if (count++ >= 10) break;
+                    String nombreCliente = extraerNested(r, "cliente", "nombre");
+                    String apellidoCliente = extraerNested(r, "cliente", "apellido");
+                    String cliente = (nombreCliente != null ? nombreCliente : "") + " " + (apellidoCliente != null ? apellidoCliente : "");
+                    if (cliente.trim().isEmpty()) cliente = "—";
+                    String area = extraerNested(r, "area", "nombre");
+                    if (area == null) area = "—";
+                    String personas = String.valueOf(extraerInt(r, "cantidadPersonas"));
+                    String estado = extraerNested(r, "estado", "nombre");
+                    if (estado == null) estado = "—";
+                    filasTabla.add(new Object[]{cliente, area, personas, estado});
+                }
+
+                SwingUtilities.invokeLater(() -> {
+                    lblReservas.setText(String.valueOf(reservasHoy));
+                    lblReservasSub.setText("reservas registradas");
+                    lblRecaudado.setText(recaudadoTexto);
+                    lblRecaudadoSub.setText(recaudadoSubTexto);
+                    lblEventoActivo.setText(eventoNombreFinal);
+                    lblEventoActivoSub.setText(eventoHorasFinal);
+                    lblOcupacionValor.setText("0%");
+                    lblOcupacionSub.setText("capacidad total");
+                    modelTabla.setRowCount(0);
+                    for (Object[] fila : filasTabla) {
+                        modelTabla.addRow(fila);
+                    }
+                });
+
+            } catch (ApiClient.HttpException e) {
+                SwingUtilities.invokeLater(() ->
+                    JOptionPane.showMessageDialog(frame,
+                        "Error del servidor: " + e.statusCode, "Error",
+                        JOptionPane.ERROR_MESSAGE));
+            } catch (Exception e) {
+                e.printStackTrace();
+                SwingUtilities.invokeLater(() ->
+                    JOptionPane.showMessageDialog(frame,
+                        "No se pudo cargar los datos.\n¿Está corriendo el backend?",
+                        "Error de conexión", JOptionPane.WARNING_MESSAGE));
+            }
+        }).start();
+    }
+
+    // ── Parsing JSON (estático y robusto) ───────────────────────────────
+    private static List<String> splitJsonArray(String json) {
+        List<String> lista = new ArrayList<>();
+        if (json == null || json.isEmpty() || json.equals("[]")) return lista;
+        json = json.trim();
+        if (!json.startsWith("[")) return lista;
+        json = json.substring(1);
+        int depth = 0, start = -1;
+        for (int i = 0; i < json.length(); i++) {
+            char c = json.charAt(i);
+            if (c == '{' && depth == 0) { start = i; depth = 1; }
+            else if (c == '{') depth++;
+            else if (c == '}') {
+                depth--;
+                if (depth == 0 && start != -1) {
+                    lista.add(json.substring(start, i + 1));
+                    start = -1;
+                }
+            }
+        }
+        return lista;
+    }
+
+    private static String extraerString(String json, String campo) {
+        String buscar = "\"" + campo + "\":";
+        int idx = json.indexOf(buscar);
+        if (idx == -1) return null;
+        idx += buscar.length();
+        while (idx < json.length() && json.charAt(idx) == ' ') idx++;
+        if (idx >= json.length()) return null;
+        char c = json.charAt(idx);
+        if (c == '"') {
+            int fin = json.indexOf('"', idx + 1);
+            if (fin == -1) return null;
+            return json.substring(idx + 1, fin);
+        } else {
+            int fin = idx;
+            while (fin < json.length() && json.charAt(fin) != ',' && json.charAt(fin) != '}') fin++;
+            if (fin == idx) return null;
+            return json.substring(idx, fin).trim();
+        }
+    }
+
+    private static String extraerNested(String json, String padre, String hijo) {
+        String buscar = "\"" + padre + "\":";
+        int idx = json.indexOf(buscar);
+        if (idx == -1) return null;
+        int start = json.indexOf('{', idx);
+        if (start == -1) return null;
+        int end = start;
+        int depth = 0;
+        for (int i = start; i < json.length(); i++) {
+            char ch = json.charAt(i);
+            if (ch == '{') depth++;
+            else if (ch == '}') {
+                depth--;
+                if (depth == 0) {
+                    end = i;
+                    break;
+                }
+            }
+        }
+        if (end <= start) return null;
+        String subJson = json.substring(start, end + 1);
+        return extraerString(subJson, hijo);
+    }
+
+    private static int extraerInt(String json, String campo) {
+        String v = extraerString(json, campo);
+        if (v == null) return 0;
+        try { return Integer.parseInt(v); }
+        catch (NumberFormatException e) { return 0; }
+    }
+
+    private static int contarReservas(String json) {
+        return splitJsonArray(json).size();
     }
 }
