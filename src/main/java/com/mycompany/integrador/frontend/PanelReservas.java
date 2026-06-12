@@ -76,6 +76,7 @@ public class PanelReservas extends JPanel {
         titulo.setFont(new Font("Segoe UI", Font.BOLD, 16));
         titulo.setForeground(Dashboard.C_TEXT);
 
+        // Botón Nueva reserva
         JButton btnNueva = new JButton("+ Nueva reserva");
         btnNueva.setFont(Dashboard.F_BOLD);
         btnNueva.setForeground(Color.WHITE);
@@ -90,8 +91,29 @@ public class PanelReservas extends JPanel {
                 "Aviso", JOptionPane.INFORMATION_MESSAGE);
         });
 
+       // Botón Exportar reservas
+        JButton btnExportar = new JButton("Exportar reservas");
+
+        btnExportar.setFont(Dashboard.F_BOLD);
+        btnExportar.setForeground(Color.WHITE);
+        btnExportar.setBackground(new Color(0x53, 0x4A, 0xB7));
+        btnExportar.setOpaque(true);
+        btnExportar.setBorderPainted(false);
+        btnExportar.setFocusPainted(false);
+        btnExportar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+
+        btnExportar.addActionListener(e -> {
+            ReporteReservas.exportar(frame, modelTabla, "Reservas");
+        });
+
+        // Panel derecho con ambos botones
+        JPanel rightPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
+        rightPanel.setOpaque(false);
+        rightPanel.add(btnNueva);
+        rightPanel.add(btnExportar);
+
         header.add(titulo, BorderLayout.WEST);
-        header.add(btnNueva, BorderLayout.EAST);
+        header.add(rightPanel, BorderLayout.EAST);
         add(header, BorderLayout.NORTH);
 
         // ── Filtros ─────────────────────────────────────────────────────
@@ -256,7 +278,6 @@ public class PanelReservas extends JPanel {
                 String cantidad = extraerString(json, "cantidadPersonas");
                 String estado = extraerString(json, "estado");
                 String monto = extraerString(json, "montoTotal");
-                // Variable final para lambda
                 final String finalMonto = (monto == null || monto.isEmpty()) ? "0" : monto;
 
                 SwingUtilities.invokeLater(() -> {
@@ -303,7 +324,7 @@ public class PanelReservas extends JPanel {
                     for (String item : finalItems) cbEvento.addItem(item);
                 });
             } catch (Exception e) {
-                // Silently fail, dropdown queda vacío
+                // Silently fail
             }
         }).start();
     }
@@ -340,7 +361,6 @@ public class PanelReservas extends JPanel {
         String filtroEstado = (String) cbEstado.getSelectedItem();
         String filtroBuscar = txtBuscar.getText().toLowerCase().trim();
 
-        // Extraer id del evento seleccionado
         int idEventoFiltro = -1;
         if (filtroEvento != null && !filtroEvento.equals("Todos los eventos")) {
             for (Map.Entry<Integer, String> entry : eventosMap.entrySet()) {
@@ -415,7 +435,6 @@ public class PanelReservas extends JPanel {
     // ═══════════════════════════════════════════════════════════════════════
     //  MÉTODOS ESTÁTICOS DE PARSEO JSON
     // ═══════════════════════════════════════════════════════════════════════
-
     private static List<String> splitJsonArray(String json) {
         List<String> lista = new ArrayList<>();
         if (json == null || json.isEmpty() || json.equals("[]")) return lista;
