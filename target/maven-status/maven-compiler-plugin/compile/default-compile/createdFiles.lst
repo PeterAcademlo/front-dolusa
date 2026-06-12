@@ -24,6 +24,7 @@ com\mycompany\integrador\frontend\PanelDashboard$2.class
 com\mycompany\integrador\frontend\PanelReservas$5.class
 com\mycompany\integrador\frontend\PanelEventos$3.class
 com\mycompany\integrador\frontend\PanelReservas$ReservaData.class
+com\mycompany\integrador\frontend\ReporteReservas.class
 com\mycompany\integrador\frontend\PanelUsuarios$1.class
 com\mycompany\integrador\frontend\PanelAreas.class
 com\mycompany\integrador\frontend\PanelReservas$3.class
@@ -32,6 +33,7 @@ com\mycompany\integrador\frontend\ApiClient$HttpException.class
 com\mycompany\integrador\frontend\Dashboard$1.class
 com\mycompany\integrador\frontend\Login$PurpleButton$1.class
 com\mycompany\integrador\frontend\PanelEventos$FocusAdapter.class
+com\mycompany\integrador\frontend\ReportePagos.class
 com\mycompany\integrador\frontend\PanelUsuarios$3.class
 com\mycompany\integrador\frontend\PanelEventos$5.class
 com\mycompany\integrador\frontend\Dashboard$10.class

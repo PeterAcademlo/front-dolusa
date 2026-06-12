@@ -43,7 +43,6 @@ public class Dashboard extends JFrame {
         setSize(1120, 700);
         setLocationRelativeTo(null);
         setMinimumSize(new Dimension(920, 580));
-        // Eliminar borde nativo para look más moderno
         setUndecorated(false);
         initUI();
     }
@@ -276,7 +275,7 @@ public class Dashboard extends JFrame {
     }
 
     // ────────────────────────────────────────────────────────────────────────
-    // NavItem mejorado con ícono
+    // NavItem
     // ────────────────────────────────────────────────────────────────────────
     class NavItem extends JPanel {
         final String panelKey;
@@ -411,13 +410,7 @@ public class Dashboard extends JFrame {
         return p;
     }
 
-    /**
-     * Tarjeta de estadística mejorada con barra de acento superior y badge de color.
-     * @param label      Etiqueta descriptiva
-     * @param valor      Número o texto principal (grande)
-     * @param sub        Subtexto pequeño (ej: "+ 12% este mes")
-     * @param accentColor Color del indicador lateral (C_SUCCESS, C_WARNING, etc.)
-     */
+    
     public static JPanel statCard(String label, String valor, String sub, Color accentColor) {
         JPanel outer = new JPanel(new BorderLayout()) {
             @Override protected void paintComponent(Graphics g) {
